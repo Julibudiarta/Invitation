@@ -638,6 +638,85 @@
     </div>
 
     <!-- ---------- SCRIPTS ---------- -->
+
+    <!-- Tambahkan SDK Firebase -->
+<script type="module">
+    // Import SDK Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+  
+    // Konfigurasi Firebase
+    const firebaseConfig = {
+    apiKey: "AIzaSyBDGG8jJPY6cQFEU4nSTeDW1kAAaHCvNfg",
+    authDomain: "comment-31573.firebaseapp.com",
+    databaseURL: "https://comment-31573-default-rtdb.firebaseio.com",
+    projectId: "comment-31573",
+    storageBucket: "comment-31573.firebasestorage.app",
+    messagingSenderId: "540497177805",
+    appId: "1:540497177805:web:fe396f1974e79e24208d84",
+    measurementId: "G-QX9N2F13EK"
+    };
+  
+    // Inisialisasi Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+  
+    // Ambil elemen DOM
+    const form = document.getElementById('commentForm');
+    const list = document.getElementById('commentList');
+  
+    const esc = s => s.replace(/[&<>"']/g, m => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#039;"
+    }[m]));
+  
+    // Render komentar dari Firebase
+    function draw() {
+      const commentsRef = ref(db, 'comments'); // path "comments"
+      onValue(commentsRef, (snapshot) => {
+        list.innerHTML = '';
+        const data = snapshot.val();
+        if (!data) return;
+        const arr = Object.values(data).sort((a, b) => b.time - a.time);
+        arr.forEach(c => {
+          const el = document.createElement('div');
+          el.className = 'balinese-frame paper p-4';
+          el.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="font-semibold">${esc(c.name)}</div>
+              <div class="text-xs text-neutral-500">${new Date(c.time).toLocaleString('id-ID')}</div>
+            </div>
+            <div class="mt-1 text-neutral-700">${esc(c.message)}</div>
+          `;
+          list.appendChild(el);
+        });
+      });
+    }
+  
+    // Submit komentar ke Firebase
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      const msg = document.getElementById('messageInput').value.trim();
+      if (!name || !msg) return;
+  
+      const commentsRef = ref(db, 'comments');
+      push(commentsRef, {
+        name: name,
+        message: msg,
+        time: Date.now()
+      });
+  
+      form.reset();
+    });
+  
+    // Panggil draw untuk listen realtime
+    draw();
+  </script>
+  
     <script>
         // ===== Countdown =====
         const eventDate = new Date('2025-12-01T10:00:00+08:00').getTime();
@@ -711,63 +790,6 @@
         next.addEventListener('click', () => go(idx + 1));
         renderDots();
         restart();
-
-        // ===== Komentar LocalStorage =====
-        const KEY = 'undangan:comments';
-        const form = document.getElementById('commentForm');
-        const list = document.getElementById('commentList');
-        const esc = s => s.replace(/[&<>"']/g, m => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            "\"": "&quot;",
-            "'": "&#039;"
-        } [m]));
-
-        function draw() {
-            const data = JSON.parse(localStorage.getItem(KEY) || '[]');
-            list.innerHTML = '';
-            data.slice().reverse().forEach(c => {
-                const el = document.createElement('div');
-                el.className = 'balinese-frame paper p-4';
-                el.innerHTML =
-                    `<div class="flex items-center justify-between"><div class="font-semibold">${esc(c.name)}</div><div class="text-xs text-neutral-500">${new Date(c.time).toLocaleString('id-ID')}</div></div><div class="mt-1 text-neutral-700">${esc(c.message)}</div>`;
-                list.appendChild(el);
-            });
-        }
-        form.addEventListener('submit', e => {
-            e.preventDefault();
-            const name = document.getElementById('nameInput').value.trim();
-            const msg = document.getElementById('messageInput').value.trim();
-            if (!name || !msg) return;
-            const data = JSON.parse(localStorage.getItem(KEY) || '[]');
-            data.push({
-                name: name,
-                message: msg,
-                time: Date.now()
-            });
-            localStorage.setItem(KEY, JSON.stringify(data));
-            form.reset();
-            draw();
-        });
-        draw();
-
-        // ===== Share =====
-        const shareBtn = document.getElementById('shareLink');
-        shareBtn.addEventListener('click', e => {
-            e.preventDefault();
-            const payload = {
-                title: document.title,
-                text: 'Yuk hadir di acara kami!',
-                url: location.href
-            };
-            if (navigator.share) {
-                navigator.share(payload);
-            } else {
-                navigator.clipboard.writeText(location.href);
-                alert('Link disalin ke clipboard!');
-            }
-        });
 
 
         // ===== Gift Tabs =====
