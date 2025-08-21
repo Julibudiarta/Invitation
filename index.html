@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan – Balinese Ornamental</title>
+    <meta name="description"
+        content="Undangan digital modern elegan dengan gaya ukiran Bali: jumbotron, countdown, carousel, galeri, ucapan, musik romantis, hadiah digital, dan footer berhias ornamen Bali." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4b04c;
+            --dark: #1a1a1a;
+            --soft: #fbf7ef;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold {
+            background: linear-gradient(180deg, #f2e4a6, #b28826);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Paper + subtle texture */
+        .paper {
+            background:
+                radial-gradient(800px 400px at 10% 0%, rgba(212, 176, 76, .12), transparent),
+                radial-gradient(900px 500px at 90% 20%, rgba(212, 176, 76, .10), transparent),
+                #fff;
+        }
+
+        /* Ornament helper */
+        .ornament-corner {
+            position: absolute;
+            width: 120px;
+            height: auto;
+            opacity: .95;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .25));
+        }
+
+        .ornament-tl {
+            top: -24px;
+            left: -24px;
+            transform: rotate(-8deg);
+        }
+
+        .ornament-tr {
+            top: -24px;
+            right: -24px;
+            transform: scaleX(-1) rotate(-8deg);
+        }
+
+        .ornament-bl {
+            bottom: -24px;
+            left: -24px;
+            transform: rotate(8deg) scaleY(-1);
+        }
+
+        .ornament-br {
+            bottom: -24px;
+            right: -24px;
+            transform: scale(-1) rotate(8deg);
+        }
+
+        /* Gold frame */
+        .balinese-frame {
+            position: relative;
+            border-radius: 1.25rem;
+            background: #fff;
+            box-shadow: inset 0 0 0 2px rgba(212, 176, 76, .4), inset 0 0 0 8px rgba(212, 176, 76, .15);
+        }
+
+        /* Carousel fade */
+        .fade-carousel {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .fade-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity .8s ease;
+        }
+
+        .fade-slide.active {
+            opacity: 1;
+        }
+
+        /* Gallery frame */
+        .gallery-card {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .12);
+        }
+
+        .gallery-card:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            box-shadow: inset 0 0 0 2px rgba(212, 176, 76, .4);
+            pointer-events: none;
+        }
+
+        /* Countdown box */
+        .cd-box {
+            position: relative;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .08), inset 0 0 0 2px rgba(212, 176, 76, .35);
+        }
+
+        /* ROUND ORNAMENTAL FRAME for profile */
+        .balinese-round {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .balinese-round img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .balinese-round:before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            padding: 10px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(212, 176, 76, .25), transparent 60%),
+                conic-gradient(from 0deg, rgba(212, 176, 76, .85), rgba(212, 176, 76, .45), rgba(212, 176, 76, .85));
+            -webkit-mask: radial-gradient(circle at 50% 50%, transparent 72px, #000 72px);
+            mask: radial-gradient(circle at 50% 50%, transparent 72px, #000 72px);
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .25));
+        }
+
+        .balinese-round .ring-ornament {
+            position: absolute;
+            inset: -8px;
+            pointer-events: none;
+        }
+
+        /* MUSIC floating control */
+        .music-btn {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 60;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 70;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-[var(--soft)] text-[var(--dark)]">
+    <!-- AUDIO (musik romantis) -->
+    <audio id="bgm" src="assets/romantic-music.mp3" autoplay loop muted></audio>
+
+    <!-- Floating Music Control -->
+    <div class="music-btn">
+        <button id="musicToggle" aria-label="Putar musik"
+            class="flex items-center gap-2 px-4 py-2 rounded-full shadow-lg bg-[var(--gold)] text-white hover:brightness-110">
+            <span id="musicIcon">▶</span>
+            <span class="hidden sm:inline">Musik</span>
+        </button>
+    </div>
+
+    <!-- ---------- NAV ---------- -->
+    <header class="sticky top-0 z-50 bg-white/70 backdrop-blur border-b border-yellow-200/50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="font-display text-xl text-gold">Loyo & vani </a>
+            <nav class="hidden sm:flex gap-6 text-sm">
+                <a class="hover:text-[var(--gold)]" href="#acara">Acara</a>
+                <a class="hover:text-[var(--gold)]" href="#slideshow">Slideshow</a>
+                <a class="hover:text-[var(--gold)]" href="#galeri">Galeri</a>
+                <a class="hover:text-[var(--gold)]" href="#hadiah">Hadiah</a>
+                <a class="hover:text-[var(--gold)]" href="#ucapan">Ucapan</a>
+            </nav>
+            <div class="flex gap-2">
+                <a href="#hadiah" class="px-4 py-2 rounded-full border border-yellow-700/30 hover:bg-white">Berikan
+                    Hadiah</a>
+                <a href="#ucapan" class="px-4 py-2 rounded-full text-white bg-[var(--gold)] hover:brightness-110">Kirim
+                    Ucapan</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ---------- HERO / JUMBOTRON ---------- -->
+    <section id="home" class="relative">
+        <div class="absolute inset-0 -z-10">
+            <!-- Background foto nuansa Bali -->
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop"
+                class="w-full h-full object-cover" alt="Bali background" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/55"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 py-20 md:py-28">
+            <div class="relative balinese-frame paper p-10 md:p-16 text-center overflow-hidden">
+                <!-- Ornaments corners -->
+                <img src="assets/ornament-bali.png" alt="ornament" class="ornament-corner ornament-tl">
+                <img src="assets/ornament-bali.png" alt="ornament" class="ornament-corner ornament-tr">
+                <img src="assets/ornament-bali.png" alt="ornament" class="ornament-corner ornament-bl">
+                <img src="assets/ornament-bali.png" alt="ornament" class="ornament-corner ornament-br">
+
+                <!-- FOTO PROFIL MEMPELAI dengan bingkai ukiran bulat -->
+                <div class="mb-6 md:mb-8">
+                    <div class="balinese-round">
+                        <img src="assets/pp.jpg" alt="Foto Andi & Sinta" />
+                        <!-- opsional: lingkaran ornament PNG transparan -->
+                        <!-- ganti dengan file ornament bulat jika ada -->
+                        <!-- <img class="ring-ornament" src="assets/ornament-ring.png" alt="ornamen bulat"/> -->
+                    </div>
+                </div>
+
+                <p class="tracking-[0.35em] text-xs md:text-sm text-[var(--gold)] uppercase">Undangan Pernikahan</p>
+                <h1 class="font-display text-4xl md:text-6xl mt-2 text-gold">Loyo & Vani</h1>
+                <p class="mt-3 text-base md:text-lg text-neutral-200">Minggu, 1 Desember 2025 • Denpasar, Bali</p>
+                <div class="mt-6 flex flex-wrap justify-center gap-4">
+                    <a href="#acara"
+                        class="px-6 py-3 rounded-full bg-[var(--gold)] text-white hover:brightness-110">Lihat Detail</a>
+                    <a href="#slideshow"
+                        class="px-6 py-3 rounded-full border border-yellow-200/60 text-gold hover:bg-white/10">Lihat
+                        Kenangan</a>
+                    <a href="#hadiah" class="px-6 py-3 rounded-full bg-white/90 hover:bg-white">🎁 Berikan Hadiah</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-6 py-12">
+    <!-- DOA AWAL (Atas Śweca Anugraha...) -->
+    <section id="doa-awal" class="mb-12">
+        <div class="balinese-frame paper p-8 text-center rounded-xl">
+            <!-- <img src="{{ asset('assets/ornament-bali.png') }}" class="w-12 mx-auto mb-4"
+                alt="orn" /> -->
+            <h2 class="font-display text-2xl text-gold mb-3">Atas Śweca Anugraha Ida Sang Hyang Widhi Wasa</h2>
+            <p class="text-neutral-700 max-w-3xl mx-auto leading-relaxed">Dengan penuh rasa syukur dan memohon
+                rahmat-Nya, kami bermaksud menyelenggarakan upacara pawiwahan putra-putri kami. Besar harapan kami
+                Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu agar rumah tangga yang akan kami bangun
+                senantiasa diberkahi, sejahtera, dan penuh kebahagiaan.</p>
+        </div>
+    </section>
+
+
+    <!-- INFORMASI MEMPELAI -->
+    <section id="mempelai" class="mb-12">
+        <h3 class="text-2xl font-display text-gold mb-6 text-center">Informasi Mempelai</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Pria -->
+            <div class="balinese-frame paper p-6 rounded-xl">
+                <div class="text-center">
+                    <img src="assets\beautiful-happy-couple-wedding-studio.jpg"
+                        class="w-28 h-28 rounded-full mx-auto border-4 border-[var(--gold)] object-cover"
+                        alt="mempelai pria" />
+                    <h4 class="mt-4 font-display text-xl">I Kadek Adi Loyo</h4>
+                    <p class="text-sm text-neutral-600 italic">Nama panggilan: Loyo</p>
+                </div>
+                <div class="mt-4 text-sm text-neutral-700">
+                    <p><strong>Anak ke:</strong> Pertama</p>
+                    <p class="mt-1"><strong>Putra dari:</strong> Bapak I Made Santosa &amp; Ibu Ni Luh Ayu</p>
+                    <p class="mt-1"><strong>Asal keluarga:</strong> Banjar Tegal, Ubud — Bali</p>
+                    <p class="mt-1"><strong>Profesi:</strong> Web Developer</p>
+                </div>
+            </div>
+
+
+            <!-- Wanita -->
+            <div class="balinese-frame paper p-6 rounded-xl">
+                <div class="text-center">
+                    <img src="assets\beautiful-asian-bride-portrait.jpg"
+                        class="w-28 h-28 rounded-full mx-auto border-4 border-[var(--gold)] object-cover"
+                        alt="mempelai wanita" />
+                    <h4 class="mt-4 font-display text-xl">Ni Kadek Vani</h4>
+                    <p class="text-sm text-neutral-600 italic">Nama panggilan: Sinta</p>
+                </div>
+                <div class="mt-4 text-sm text-neutral-700">
+                    <p><strong>Anak ke:</strong> Kedua</p>
+                    <p class="mt-1"><strong>Putri dari:</strong> Bapak I Wayan Sudarma &amp; Ibu Ni Ketut Sri</p>
+                    <p class="mt-1"><strong>Asal keluarga:</strong> Banjar Mas, Gianyar — Bali</p>
+                    <p class="mt-1"><strong>Profesi:</strong> Guru</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CERITA SINGKAT (timeline) -->
+    <section id="cerita" class="mb-12">
+        <h3 class="text-2xl font-display text-gold mb-6 text-center">Cerita Singkat Kami</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="paper p-5 rounded-xl text-center">
+                <div class="text-3xl">🌱</div>
+                <h4 class="mt-3 font-semibold">Pertemuan</h4>
+                <p class="text-sm text-neutral-600 mt-2">Kami bertemu pertama kali di sebuah acara kebudayaan di kampus,
+                    saling tertarik karena kecintaan pada seni Bali.</p>
+            </div>
+            <div class="paper p-5 rounded-xl text-center">
+                <div class="text-3xl">🤝</div>
+                <h4 class="mt-3 font-semibold">Perjalanan</h4>
+                <p class="text-sm text-neutral-600 mt-2">Dari pertemanan, kami tumbuh menjadi pasangan yang sering
+                    bekerja bersama dalam kegiatan adat dan komunitas.</p>
+            </div>
+            <div class="paper p-5 rounded-xl text-center">
+                <div class="text-3xl">💍</div>
+                <h4 class="mt-3 font-semibold">Lamaran</h4>
+                <p class="text-sm text-neutral-600 mt-2">Pada tanggal 14 Februari 2025, dihadapan keluarga, Andi melamar
+                    Sinta dengan penuh haru.</p>
+            </div>
+        </div>
+    </section>
+    </section>
+    <!-- ---------- COUNTDOWN & DETAIL ---------- -->
+    <section id="acara" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+            <div class="relative balinese-frame paper p-8 overflow-hidden">
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-tl" alt="" />
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-br" alt="" />
+                <h2 class="font-display text-3xl text-gold">Hitung Mundur</h2>
+                <p class="mt-2 text-neutral-600">Kami menantikan kehadiran Anda.</p>
+                <div class="mt-6 grid grid-cols-4 gap-3 text-center">
+                    <div class="cd-box p-4 py-5">
+                        <div id="cd-days" class="font-display text-3xl">00</div>
+                        <div class="text-xs tracking-wide text-neutral-500 uppercase">Hari</div>
+                    </div>
+                    <div class="cd-box p-4 py-5">
+                        <div id="cd-hours" class="font-display text-3xl">00</div>
+                        <div class="text-xs tracking-wide text-neutral-500 uppercase">Jam</div>
+                    </div>
+                    <div class="cd-box p-4 py-5">
+                        <div id="cd-mins" class="font-display text-3xl">00</div>
+                        <div class="text-xs tracking-wide text-neutral-500 uppercase">Menit</div>
+                    </div>
+                    <div class="cd-box p-4 py-5">
+                        <div id="cd-secs" class="font-display text-3xl">00</div>
+                        <div class="text-xs tracking-wide text-neutral-500 uppercase">Detik</div>
+                    </div>
+                </div>
+                <p id="countdown-info" class="mt-4 text-sm text-neutral-500">Acara dimulai 1 Desember 2025, 10:00 WITA.
+                </p>
+            </div>
+        
+            <div class="relative balinese-frame paper p-8 overflow-hidden">
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-tr" alt="" />
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-bl" alt="" />
+                <h3 class="font-display text-2xl text-gold">Rangkaian Acara</h3>
+                <ul class="mt-4 space-y-3">
+                    <li class="flex gap-3"><span
+                            class="w-7 h-7 rounded-full grid place-items-center bg-[var(--gold)] text-white">1</span><span>Upacara
+                            • 10:00 WITA</span></li>
+                    <li class="flex gap-3"><span
+                            class="w-7 h-7 rounded-full grid place-items-center bg-[var(--gold)] text-white">2</span><span>Resepsi
+                            • 12:00–15:00 WITA</span></li>
+                    <li class="flex gap-3"><span
+                            class="w-7 h-7 rounded-full grid place-items-center bg-[var(--gold)] text-white">3</span><span>Foto
+                            Keluarga • 15:00 WITA</span></li>
+                </ul>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a id="addToCalendar" href="#" class="inline-flex items-center gap-2 text-[var(--gold)] underline">+
+                        Tambahkan ke Kalender</a>
+                    <a href="#hadiah" class="inline-flex items-center gap-2 underline text-[var(--gold)]">🎁 Berikan
+                        Hadiah</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- SLIDESHOW (FADE CAROUSEL) ---------- -->
+    <section id="slideshow" class="py-10">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="relative text-center mb-6">
+                <h2 class="font-display text-3xl text-gold">Momen Kebersamaan</h2>
+                <p class="text-neutral-600">Slideshow dengan transisi halus</p>
+            </div>
+            <div class="relative balinese-frame p-2 md:p-3">
+                <div class="fade-carousel h-[360px] md:h-[520px]">
+                    <!-- Ganti URL gambar slide sesuai kebutuhan -->
+                    <img class="fade-slide active object-cover w-full h-full"
+                        src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1600&auto=format&fit=crop"
+                        alt="Slide 1" />
+                    <img class="fade-slide object-cover w-full h-full"
+                        src="assets\groom-putting-ring-bride-s-finger.jpg"
+                        alt="Slide 2" />
+                    <img class="fade-slide object-cover w-full h-full"
+                        src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop"
+                        alt="Slide 3" />
+                    <img src="assets/ornament-bali.png" class="ornament-corner ornament-tl" alt="" />
+                    <img src="assets/ornament-bali.png" class="ornament-corner ornament-br" alt="" />
+                </div>
+                <div class="mt-3 flex justify-between items-center">
+                    <div class="flex gap-2" id="fadeDots"></div>
+                    <div class="flex gap-2">
+                        <button id="prevFade"
+                            class="px-4 py-2 rounded-full border border-yellow-700/30 hover:bg-white">‹</button>
+                        <button id="nextFade"
+                            class="px-4 py-2 rounded-full bg-[var(--gold)] text-white hover:brightness-110">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- GALERI GRID (ORNAMENTAL) ---------- -->
+    <section id="galeri" class="py-16 md:py-20 bg-white/70">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="font-display text-3xl text-center text-gold">Galeri Foto</h2>
+            <p class="text-center text-neutral-600 mt-2">Kilas balik perjalanan kami.</p>
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                <!-- Ganti URL gambar sesuai kebutuhan -->
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 1" />
+                    <img src="assets/ornament-bali.png" class="ornament-corner ornament-tl" alt="" />
+                    <img src="assets/ornament-bali.png" class="ornament-corner ornament-br" alt="" />
+                </div>
+                <div class="gallery-card"><img
+                        src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?q=80&w=1200&auto=format&fit=crop"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 2" /><img src="assets/ornament-bali.png"
+                        class="ornament-corner ornament-tr" alt="" /></div>
+                <div class="gallery-card"><img
+                        src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1200&auto=format&fit=crop"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 3" /><img src="assets/ornament-bali.png"
+                        class="ornament-corner ornament-bl" alt="" /></div>
+                <div class="gallery-card"><img
+                        src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1200&auto=format&fit=crop"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 4" /></div>
+                <div class="gallery-card"><img
+                        src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=1200&auto=format&fit=crop"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 5" /></div>
+                <div class="gallery-card"><img
+                        src="assets\groom-holds-his-beloved-hand.jpg"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 6" /></div>
+                <div class="gallery-card"><img
+                        src="assets\groom-putting-ring-bride-s-finger.jpg"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 7" /></div>
+                <div class="gallery-card"><img
+                        src="https://images.unsplash.com/photo-1502989642968-94fbdc9eace4?q=80&w=1200&auto=format&fit=crop"
+                        class="w-full h-48 md:h-56 object-cover" alt="Galeri 8" /></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- LOKASI ---------- -->
+    <section id="lokasi" class="py-16">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+            <div class="relative balinese-frame paper p-8 overflow-hidden">
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-tl" alt="" />
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-br" alt="" />
+                <h2 class="font-display text-3xl text-gold">Lokasi Acara</h2>
+                <p class="mt-2 text-neutral-600">Gedung Serbaguna, Denpasar – Bali</p>
+                <a target="_blank" href="https://maps.google.com/?q=Gedung+Serbaguna+Denpasar"
+                    class="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--gold)] text-white hover:brightness-110">📍
+                    Buka Google Maps</a>
+            </div>
+            <div class="balinese-frame overflow-hidden bg-white">
+                <iframe title="Google Maps" class="w-full h-[340px] md:h-[420px]" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=Denpasar%20Bali&output=embed"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- HADIAH (e-wallet & bank) ---------- -->
+    <section id="hadiah" class="py-16 md:py-20 bg-white/70">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="relative balinese-frame paper p-6 md:p-8 overflow-hidden">
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-tl" alt="" />
+                <img src="assets/ornament-bali.png" class="ornament-corner ornament-br" alt="" />
+                <h2 class="font-display text-3xl text-center text-gold">Berikan Hadiah</h2>
+                <p class="text-center text-neutral-600 mt-2">Terima kasih atas doa dan tanda kasih Anda. Pilih salah
+                    satu metode di bawah.</p>
+
+                <!-- Tabs sederhana -->
+                <div class="mt-6 grid grid-cols-2 gap-2">
+                    <button data-tab="tab-ewallet"
+                        class="gift-tab px-4 py-2 rounded-xl bg-[var(--gold)] text-white">E-Wallet</button>
+                    <button data-tab="tab-bank"
+                        class="gift-tab px-4 py-2 rounded-xl border border-yellow-700/30">Transfer Bank</button>
+                </div>
+
+                <!-- E-WALLET -->
+                <div id="tab-ewallet" class="mt-6 grid md:grid-cols-3 gap-4">
+                    <!-- Ganti QR & nomor sesuai kebutuhan -->
+                    <div class="balinese-frame p-4 text-center">
+                        <div class="font-semibold">DANA</div>
+                        <img src="assets/qr-dana.png" alt="QR DANA" class="mx-auto w-40 h-40 object-contain mt-2" />
+                        <div class="mt-2 text-sm">0812-0000-1234</div>
+                        <button class="copy-btn mt-2 px-3 py-2 rounded-lg bg-[var(--gold)] text-white"
+                            data-copy="081200001234">Salin</button>
+                    </div>
+                    <div class="balinese-frame p-4 text-center">
+                        <div class="font-semibold">OVO</div>
+                        <img src="assets/qr-ovo.png" alt="QR OVO" class="mx-auto w-40 h-40 object-contain mt-2" />
+                        <div class="mt-2 text-sm">0812-0000-5678</div>
+                        <button class="copy-btn mt-2 px-3 py-2 rounded-lg bg-[var(--gold)] text-white"
+                            data-copy="081200005678">Salin</button>
+                    </div>
+                    <div class="balinese-frame p-4 text-center">
+                        <div class="font-semibold">GoPay</div>
+                        <img src="assets/qr-gopay.png" alt="QR GoPay" class="mx-auto w-40 h-40 object-contain mt-2" />
+                        <div class="mt-2 text-sm">0813-0000-9999</div>
+                        <button class="copy-btn mt-2 px-3 py-2 rounded-lg bg-[var(--gold)] text-white"
+                            data-copy="081300009999">Salin</button>
+                    </div>
+                </div>
+
+                <!-- BANK -->
+                <div id="tab-bank" class="mt-6 hidden grid md:grid-cols-2 gap-4">
+                    <div class="balinese-frame p-4">
+                        <div class="font-semibold">BCA</div>
+                        <div class="mt-1 text-sm">No. Rekening: <span class="font-mono" id="bcaNo">1234567890</span> a/n
+                            Andi</div>
+                        <button class="copy-btn mt-2 px-3 py-2 rounded-lg bg-[var(--gold)] text-white"
+                            data-copy="1234567890">Salin Nomor</button>
+                    </div>
+                    <div class="balinese-frame p-4">
+                        <div class="font-semibold">Mandiri</div>
+                        <div class="mt-1 text-sm">No. Rekening: <span class="font-mono" id="mandiriNo">9876543210</span>
+                            a/n Sinta</div>
+                        <button class="copy-btn mt-2 px-3 py-2 rounded-lg bg-[var(--gold)] text-white"
+                            data-copy="9876543210">Salin Nomor</button>
+                    </div>
+
+                    <div class="balinese-frame p-4 md:col-span-2">
+                        <div class="font-semibold">Kirim Pesan untuk Hadiah</div>
+                        <div class="mt-2 grid sm:grid-cols-4 gap-2">
+                            <input id="giftName" type="text" placeholder="Nama"
+                                class="px-3 py-2 rounded-lg border border-yellow-900/10">
+                            <input id="giftAmount" type="number" min="10000" step="1000" placeholder="Nominal (Rp)"
+                                class="px-3 py-2 rounded-lg border border-yellow-900/10">
+                            <input id="giftNote" type="text" placeholder="Catatan"
+                                class="px-3 py-2 rounded-lg border border-yellow-900/10 sm:col-span-2">
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <button id="giftShare" class="px-4 py-2 rounded-lg border border-yellow-700/30">Bagikan niat
+                                baik 💛</button>
+                            <button id="giftReset"
+                                class="px-4 py-2 rounded-lg bg-[var(--gold)] text-white">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- KOMENTAR ---------- -->
+    <section id="ucapan" class="py-16 md:py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="font-display text-3xl text-center text-gold">Kirim Ucapan</h2>
+            <p class="text-center text-neutral-600 mt-2">Tinggalkan doa & ucapan untuk kedua mempelai.</p>
+
+            <form id="commentForm" class="mt-8 grid md:grid-cols-3 gap-3">
+                <input id="nameInput" type="text" placeholder="Nama"
+                    class="md:col-span-1 px-4 py-3 rounded-xl border border-yellow-900/10 focus:outline-none focus:ring-2 focus:ring-[var(--gold)]"
+                    required>
+                <input id="messageInput" type="text" placeholder="Ucapan singkat"
+                    class="md:col-span-2 px-4 py-3 rounded-xl border border-yellow-900/10 focus:outline-none focus:ring-2 focus:ring-[var(--gold)]"
+                    required>
+                <button
+                    class="md:col-span-3 px-5 py-3 rounded-xl bg-[var(--gold)] text-white hover:brightness-110">Kirim</button>
+            </form>
+
+            <div id="commentList" class="mt-6 space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- ---------- FOOTER ---------- -->
+    <footer class="border-t border-yellow-200/40 bg-white/80">
+        <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-6 items-center relative">
+            <img src="assets/ornament-bali.png" class="ornament-corner ornament-bl" alt="" />
+            <img src="assets/ornament-bali.png" class="ornament-corner ornament-tr" alt="" />
+            <div class="text-sm text-neutral-600 md:col-span-2">© 2025 Jurta Dev ART.
+            </div>
+            <div class="flex justify-start md:justify-end gap-3">
+                <a id="shareLink" href="#"
+                    class="px-4 py-2 rounded-full border border-yellow-700/30 hover:bg-white">Bagikan</a>
+                <a href="#home" class="px-4 py-2 rounded-full bg-[var(--gold)] text-white hover:brightness-110">Kembali
+                    ke Atas</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL (opsional, jika ingin munculkan dari tombol tertentu) -->
+    <div id="giftModal" class="modal-backdrop">
+        <div class="balinese-frame paper max-w-xl w-[92%] p-6 relative">
+            <button id="closeGiftModal"
+                class="absolute right-3 top-3 px-3 py-1 rounded-full border border-yellow-700/30">✕</button>
+            <h3 class="font-display text-2xl text-gold">Berikan Hadiah</h3>
+            <p class="text-neutral-600">Pilih metode hadiah yang Anda inginkan.</p>
+            <div class="mt-4">
+                <a href="#hadiah" class="px-4 py-2 rounded-lg bg-[var(--gold)] text-white">Buka Bagian Hadiah</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---------- SCRIPTS ---------- -->
+    <script>
+        // ===== Countdown =====
+        const eventDate = new Date('2025-12-01T10:00:00+08:00').getTime();
+        const pad = n => n.toString().padStart(2, '0');
+
+        function tick() {
+            const now = Date.now();
+            let d = Math.max(0, eventDate - now);
+            const days = Math.floor(d / 86400000);
+            d -= days * 86400000;
+            const hrs = Math.floor(d / 3600000);
+            d -= hrs * 3600000;
+            const mins = Math.floor(d / 60000);
+            d -= mins * 60000;
+            const secs = Math.floor(d / 1000);
+            document.getElementById('cd-days').textContent = pad(days);
+            document.getElementById('cd-hours').textContent = pad(hrs);
+            document.getElementById('cd-mins').textContent = pad(mins);
+            document.getElementById('cd-secs').textContent = pad(secs);
+            if (eventDate - now <= 0) document.getElementById('countdown-info').textContent =
+                'Acara sedang berlangsung. Selamat bergabung!';
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        // ===== Add to Google Calendar =====
+        const addToCalendar = document.getElementById('addToCalendar');
+        if (addToCalendar) {
+            const start = '20251201T020000Z',
+                end = '20251201T070000Z'; // 10:00–15:00 WITA
+            const text = encodeURIComponent('Pernikahan Andi & Sinta');
+            const details = encodeURIComponent('Resepsi di Gedung Serbaguna, Denpasar – Bali');
+            const location = encodeURIComponent('Gedung Serbaguna, Denpasar – Bali');
+            addToCalendar.href =
+                `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}%2F${end}&details=${details}&location=${location}`;
+            addToCalendar.target = '_blank';
+            addToCalendar.rel = 'noopener';
+        }
+
+        // ===== Fade Carousel =====
+        const slides = [...document.querySelectorAll('.fade-slide')];
+        const dotsWrap = document.getElementById('fadeDots');
+        const prev = document.getElementById('prevFade');
+        const next = document.getElementById('nextFade');
+        let idx = 0,
+            timer = null;
+
+        function renderDots() {
+            dotsWrap.innerHTML = '';
+            slides.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.className = 'w-2.5 h-2.5 rounded-full ' + (i === idx ? 'bg-[var(--gold)]' : 'bg-gray-300');
+                b.addEventListener('click', () => go(i));
+                dotsWrap.appendChild(b);
+            });
+        }
+
+        function go(i) {
+            slides[idx].classList.remove('active');
+            idx = (i + slides.length) % slides.length;
+            slides[idx].classList.add('active');
+            renderDots();
+            restart();
+        }
+
+        function restart() {
+            clearInterval(timer);
+            timer = setInterval(() => go(idx + 1), 5000);
+        }
+        prev.addEventListener('click', () => go(idx - 1));
+        next.addEventListener('click', () => go(idx + 1));
+        renderDots();
+        restart();
+
+        // ===== Komentar LocalStorage =====
+        const KEY = 'undangan:comments';
+        const form = document.getElementById('commentForm');
+        const list = document.getElementById('commentList');
+        const esc = s => s.replace(/[&<>"']/g, m => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            "\"": "&quot;",
+            "'": "&#039;"
+        } [m]));
+
+        function draw() {
+            const data = JSON.parse(localStorage.getItem(KEY) || '[]');
+            list.innerHTML = '';
+            data.slice().reverse().forEach(c => {
+                const el = document.createElement('div');
+                el.className = 'balinese-frame paper p-4';
+                el.innerHTML =
+                    `<div class="flex items-center justify-between"><div class="font-semibold">${esc(c.name)}</div><div class="text-xs text-neutral-500">${new Date(c.time).toLocaleString('id-ID')}</div></div><div class="mt-1 text-neutral-700">${esc(c.message)}</div>`;
+                list.appendChild(el);
+            });
+        }
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value.trim();
+            const msg = document.getElementById('messageInput').value.trim();
+            if (!name || !msg) return;
+            const data = JSON.parse(localStorage.getItem(KEY) || '[]');
+            data.push({
+                name: name,
+                message: msg,
+                time: Date.now()
+            });
+            localStorage.setItem(KEY, JSON.stringify(data));
+            form.reset();
+            draw();
+        });
+        draw();
+
+        // ===== Share =====
+        const shareBtn = document.getElementById('shareLink');
+        shareBtn.addEventListener('click', e => {
+            e.preventDefault();
+            const payload = {
+                title: document.title,
+                text: 'Yuk hadir di acara kami!',
+                url: location.href
+            };
+            if (navigator.share) {
+                navigator.share(payload);
+            } else {
+                navigator.clipboard.writeText(location.href);
+                alert('Link disalin ke clipboard!');
+            }
+        });
+
+
+        // ===== Gift Tabs =====
+        const tabs = document.querySelectorAll('.gift-tab');
+        const ewallet = document.getElementById('tab-ewallet');
+        const bank = document.getElementById('tab-bank');
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabs.forEach(b => b.classList.remove('bg-[var(--gold)]', 'text-white'));
+                btn.classList.add('bg-[var(--gold)]', 'text-white');
+                const target = btn.getAttribute('data-tab');
+                ewallet.classList.toggle('hidden', target !== 'tab-ewallet');
+                bank.classList.toggle('hidden', target !== 'tab-bank');
+            });
+        });
+
+        // ===== Copy buttons =====
+        document.querySelectorAll('.copy-btn').forEach(b => {
+            b.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(b.dataset.copy);
+                    alert('Disalin: ' + b.dataset.copy);
+                } catch {
+                    alert('Gagal menyalin');
+                }
+            });
+        });
+
+        // ===== Gift Share =====
+        const giftShare = document.getElementById('giftShare');
+        const giftReset = document.getElementById('giftReset');
+        giftShare.addEventListener('click', () => {
+            const name = document.getElementById('giftName').value.trim() || 'Sahabat';
+            const amt = document.getElementById('giftAmount').value.trim();
+            const note = document.getElementById('giftNote').value.trim();
+            const text =
+                `Halo Andi & Sinta, ${name} akan mengirim hadiah${amt?` sebesar Rp${Number(amt).toLocaleString('id-ID')}`:''}.${note?` Catatan: ${note}`:''}`;
+            const payload = {
+                title: 'Hadiah untuk Andi & Sinta',
+                text,
+                url: location.href + '#hadiah'
+            };
+            if (navigator.share) {
+                navigator.share(payload);
+            } else {
+                navigator.clipboard.writeText(text + ' ' + payload.url);
+                alert('Pesan niat baik disalin. Terima kasih!');
+            }
+        });
+        giftReset.addEventListener('click', () => {
+            document.getElementById('giftName').value = '';
+            document.getElementById('giftAmount').value = '';
+            document.getElementById('giftNote').value = '';
+        });
+
+        // ===== Modal (opsional jika ingin munculkan dari tempat lain) =====
+        const giftModal = document.getElementById('giftModal');
+        const closeGiftModal = document.getElementById('closeGiftModal');
+        if (closeGiftModal) {
+            closeGiftModal.addEventListener('click', () => giftModal.classList.remove('show'));
+        }
+        // contoh membuka modal: document.getElementById('someBtn').addEventListener('click',()=> giftModal.classList.add('show'))
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('bgm');
+            const musicToggle = document.getElementById('musicToggle');
+            const musicIcon = document.getElementById('musicIcon');
+
+            function setIcon() {
+                musicIcon.textContent = audio.paused ? '▶' : '⏸';
+            }
+
+            // Jika sebelumnya musik ON, langsung unmute & play
+            if (localStorage.getItem('music') === 'on') {
+                audio.muted = false;
+                audio.play().catch(err => console.warn("Autoplay diblokir:", err));
+            }
+
+            // Kalau autoplay diblokir, buka suara setelah interaksi pertama
+            document.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        audio.muted = false;
+                        localStorage.setItem('music', 'on');
+                        setIcon();
+                    }).catch(err => console.warn("Tidak bisa play:", err));
+                }
+            }, {
+                once: true
+            });
+
+            // Tombol manual play/pause
+            musicToggle.addEventListener('click', async () => {
+                try {
+                    if (audio.paused) {
+                        await audio.play();
+                        audio.muted = false;
+                        localStorage.setItem('music', 'on');
+                    } else {
+                        audio.pause();
+                        localStorage.setItem('music', 'off');
+                    }
+                    setIcon();
+                } catch (err) {
+                    console.warn('Tidak bisa play otomatis:', err);
+                }
+            });
+
+            setIcon();
+        });
+    </script>
+</body>
+
+</html>
